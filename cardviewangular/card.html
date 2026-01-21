@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="cardApp">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Card View Project</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body ng-controller="cardController">
+    <div class="container">
+      <div
+        class="card"
+        ng-repeat="user in users"
+        ng-class="user.status === 'Active' ? 'active' : 'active'"
+      >
+        <h3>{{ user.name | uppercase }}</h3>
+
+        <p class="status">Status: {{ user.status }}</p>
+
+        <p class="date">Date: {{ user.date | date:'fullDate' }}</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

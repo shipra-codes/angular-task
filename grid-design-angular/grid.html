@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="roleApp">
+  <head>
+    <meta charset="UTF-8" />
+    <title>User Access Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body ng-controller="roleCtrl">
+    <div class="page">
+      <div class="top-bar">
+        <h2>User Access Management</h2>
+
+        <div class="btn-group">
+          <button class="btn primary">+ Add Access Role</button>
+          <button class="btn outline">Manage Permissions</button>
+        </div>
+      </div>
+
+      <input
+        type="text"
+        class="search"
+        placeholder="Search roles, users..."
+        ng-model="searchText"
+      />
+
+      <div class="grid header">
+        <div>S.No</div>
+        <div ng-click="sortBy('role')">Access Role</div>
+        <div>User Name</div>
+        <div>Status</div>
+        <div ng-click="sortBy('date')">Created Date</div>
+        <div>Actions</div>
+      </div>
+
+      <div
+        class="grid row"
+        ng-repeat="role in roles | filter:searchText | orderBy:sortColumn:reverseSort"
+      >
+        <div>{{$index + 1}}</div>
+        <div class="role-name">{{role.role}}</div>
+        <div>{{role.name}}</div>
+
+        <div
+          class="status"
+          ng-class="role.status === 'Active' ? 'active' : 'inactive'"
+        >
+          {{role.status}}
+        </div>
+
+        <div>{{role.date}}</div>
+
+        <div class="action-wrapper">
+          <button class="more-btn">⋮</button>
+          <div class="action-menu">
+            <div class="action-item edit">Edit Role</div>
+            <div class="action-item delete">Remove Role</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
